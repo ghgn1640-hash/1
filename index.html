@@ -1,0 +1,506 @@
+# 1 <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NINJA TỔNG BỘ CONTROL CENTER NO-LIMIT v2026</title>
+    <style>
+        /* ========================================================================= */
+        /* MODULE 1: THIẾT KẾ ĐỒ HỌA GIAO DIỆN TỐI ƯU CẢM ỨNG DI ĐỘNG               */
+        /* ========================================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #030305;
+            color: #d1d1d6;
+            padding: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .phone-wrapper {
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .header-banner {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 10px;
+        }
+
+        .header-banner h1 {
+            color: #0077ff;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 119, 255, 0.6);
+        }
+
+        .header-banner p {
+            font-size: 11px;
+            color: #555566;
+            margin-top: 4px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .control-panel {
+            background: #0a0a0f;
+            border: 1px solid #161622;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #0077ff, #00ff88);
+        }
+
+        .panel-heading {
+            font-size: 14px;
+            font-weight: 800;
+            color: #00ff88;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #161622;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ========================================================================= */
+        /* MODULE 2: HỘP NHẬP LIỆU VÀ TRƯỜNG DỮ LIỆU ĐIỆN THOẠI                      */
+        /* ========================================================================= */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: #6c6c7c;
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: #11111a;
+            border: 1px solid #222233;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .form-input:focus {
+            border-color: #00ff88;
+            background: #141424;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        /* ========================================================================= */
+        /* MODULE 3: NÚT BẤM CẢM ỨNG CƠ HỌC SIÊU NHẠY                               */
+        /* ========================================================================= */
+        .click-button {
+            width: 100%;
+            padding: 15px;
+            background: #0077ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 119, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.1s ease;
+        }
+
+        .click-button:active {
+            transform: scale(0.97);
+            background: #0055cc;
+        }
+
+        .btn-green {
+            background: #00b050;
+            box-shadow: 0 4px 14px rgba(0, 176, 80, 0.4);
+        }
+        .btn-green:active { background: #008038; }
+
+        /* ========================================================================= */
+        /* MODULE 4: HUY HIỆU VÀ LOGO DANH HIỆU (BADGES CLASSIFICATION)              */
+        /* ========================================================================= */
+        .badge-pill {
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-vip { background: #ffcc00; color: #000; }
+        .badge-legend { background: #ff0055; color: #fff; }
+        .badge-master { background: #7a1fa2; color: #fff; }
+        .badge-god { background: #00ff88; color: #000; }
+        .badge-cyber { background: #00ffff; color: #000; }
+
+        .hidden { display: none !important; }
+
+        .monitor-screen {
+            margin-top: 14px;
+            background: #040406;
+            border: 1px solid #14141f;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #00ff88;
+            max-height: 160px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .shop-box-item {
+            background: #0f0f18;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #0077ff;
+            font-size: 12px;
+            border-right: 1px solid #161622;
+            border-top: 1px solid #161622;
+            border-bottom: 1px solid #161622;
+        }
+
+        .grid-data-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .data-card-box {
+            background: #0e0e14;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #161622;
+            text-align: center;
+        }
+
+        .data-card-box div:first-child {
+            font-size: 10px;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .data-card-box div:last-child {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-wrapper">
+        <div class="header-banner">
+            <h1>NINJA TỔNG BỘ</h1>
+            <p>HỆ THỐNG PHÂN PHỐI ĐA TRANG WEB CON KHÔNG GIỚI HẠN - LIÊN KẾT ANH ĐẬU HŨ</p>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel-heading">
+                <span>Bản Ít V2 - Không Giới Hạn</span>
+                <span class="badge-pill badge-god">LIÊN KẾT CHÍNH THỨC</span>
+            </div>
+            
+            <div style="background: #0e0e14; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 15px; border: 1px dashed #222;">
+                🟢 <b>ĐỒNG BỘ:</b> Kho Hàng <span style="color:#00ff88; font-weight:bold;">Shop Anh Đậu Hũ Non</span> đã kết nối thông suốt!
+            </div>
+
+            <div class="grid-data-layout">
+                <div class="data-card-box">
+                    <div>MẠNG WEB CON</div>
+                    <div id="totalShopsNum">0</div>
+                </div>
+                <div class="data-card-box">
+                    <div>QUỸ ANH ĐẬU HŨ</div>
+                    <div id="dauHuFund">0 VND</div>
+                </div>
+            </div>
+
+            <div style="background: #0d0d14; padding: 12px; border-radius: 8px; border: 1px solid #161622; margin-bottom: 15px;">
+                <div style="font-size: 12px; font-weight: 800; color: #0077ff; margin-bottom: 10px; text-transform: uppercase;">⚡ Đẻ Hàng Ngàn Web Con Ngay Lập Tức</div>
+                
+                <div class="form-group">
+                    <label>Đặt Tên Thương Hiệu Shop Con</label>
+                    <input type="text" id="inputBrandName" class="form-input" placeholder="Nhập tên shop...">
+                </div>
+                
+                <div class="form-group">
+                    <label>Cấp Phát Tên Miền Hệ Thống</label>
+                    <select id="inputDomainExt" class="form-input">
+                        <option value=".com">Quốc Tế Mở (.com)</option>
+                        <option value=".net">Hệ Thống Ngầm (.net)</option>
+                        <option value=".vn">Mạng Việt Nam (.vn)</option>
+                        <option value=".shop">Chuyên Bán Acc (.shop)</option>
+                        <option value=".gg">Độc Quyền Roblox (.gg)</option>
+                    </select>
+                </div>
+                
+                <button type="button" class="click-button" onclick="triggerInfiniteWebDeployment()">BẤM ĐẺ WEB CON HOÀN LOẠT</button>
+            </div>
+
+            <div id="resultMonitorCard" class="hidden" style="margin-bottom: 15px;">
+                <div style="font-size: 11px; font-weight: 700; color: #ffcc00; text-transform: uppercase;">Dữ Liệu Khởi Tạo Web Con:</div>
+                <div class="monitor-screen" id="deploymentConsole" style="color: #ffcc00; border-left: 3px solid #ffcc00; max-height: 130px;"></div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <div style="font-size: 11px; font-weight: 700; color: #6c6c7c; text-transform: uppercase; margin-bottom: 4px;">Nhật Ký Quét Luồng Khép Kín (Live Audit)</div>
+                <div class="monitor-screen" id="liveSystemAuditMonitor"></div>
+            </div>
+
+            <div>
+                <div style="font-size: 11px; font-weight: 700; color: #6c6c7c; text-transform: uppercase; margin-bottom: 6px;">Danh Sách Mạng Lưới Web Con Đã Đẻ</div>
+                <div id="shopListContainerArea">
+                    <div style="text-align: center; color: #333; padding: 15px; font-size: 12px; font-style: italic;">Hệ thống trống. Nhập tên phía trên để đẻ web con không giới hạn.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Các danh hiệu huy hiệu cấu hình ngẫu nhiên cho trang web con
+        const SYSTEM_BADGES_POOL = [
+            { className: "badge-vip", text: "Huy Hiệu VIP" },
+            { className: "badge-legend", text: "Huy Hiệu Huyền Thoại" },
+            { className: "badge-master", text: "Huy Hiệu Tối Cao" },
+            { className: "badge-god", text: "Huy Hiệu Thần Thánh" },
+            { className: "badge-cyber", text: "Huy Hiệu Khép Kín" }
+        ];
+
+        // Mảng tiền tố IP ẩn danh bảo mật cao
+        const PROXY_IP_PREFIXES = ["103.249.201.", "112.213.89.", "45.119.212.", "27.71.229."];
+
+        // Bộ nhớ lưu trữ dữ liệu vĩnh viễn trên RAM của file
+        let InfiniteDatabaseManager = {
+            loadedShopsMap: {},
+            totalShopsCounter: 0,
+            dauHuBalanceWallet: 0,
+            auditLogsList: []
+        };
+
+        /**
+         * Hàm ghi chép và xả log hệ thống ra màn hình di động
+         */
+        function logToSystemMonitor(msg) {
+            const d = new Date();
+            const timeStr = String(d.getHours()).padStart(2, '0') + ":" + 
+                            String(d.getMinutes()).padStart(2, '0') + ":" + 
+                            String(d.getSeconds()).padStart(2, '0');
+            
+            const line = `[${timeStr}] ➔ ${msg}\n`;
+            InfiniteDatabaseManager.auditLogsList.push(line);
+            
+            const screen = document.getElementById('liveSystemAuditMonitor');
+            if (screen) {
+                screen.innerHTML += line;
+                screen.scrollTop = screen.scrollHeight;
+            }
+        }
+
+        /**
+         * Thuật toán bóc tách dấu tiếng Việt, dọn sạch khoảng trắng để sinh link sạch
+         */
+        function parseCleanUrlString(rawText) {
+            if (!rawText) return "";
+            let txt = rawText.toLowerCase().trim();
+            txt = txt.replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, "a");
+            txt = txt.replace(/[èéẹẻẽêềếệểễ]/g, "e");
+            txt = txt.replace(/[ìíịỉĩ]/g, "i");
+            txt = txt.replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, "o");
+            txt = txt.replace(/[ùúụủũưừứựửữ]/g, "u");
+            txt = txt.replace(/[ỳýỵỷỹ]/g, "y");
+            txt = txt.replace(/đ/g, "d");
+            txt = txt.replace(/[^a-z0-9\s]/g, "");
+            txt = txt.replace(/\s+/g, "");
+            return txt;
+        }
+
+        /**
+         * Tính năng cốt lõi: Hàm đẻ hàng loạt trang web con không giới hạn, gán huy hiệu ngẫu nhiên
+         */
+        function triggerInfiniteWebDeployment() {
+            const rawName = document.getElementById('inputBrandName').value.trim();
+            const domainExt = document.getElementById('inputDomainExt').value;
+
+            if (!rawName) {
+                alert("Ninja ơi! Điền tên thương hiệu cho trang web con cần đẻ trước nhé!");
+                return;
+            }
+
+            logToSystemMonitor(`Yêu cầu kích hoạt chuỗi web con mới: "${rawName}"`);
+
+            // Xử lý chuỗi link
+            const cleanUrlNode = parseCleanUrlString(rawName);
+            const fullDomainLink = cleanUrlNode + domainExt;
+
+            // Kiểm tra tránh trùng lặp trùng ID mạng
+            if (InfiniteDatabaseManager.loadedShopsMap[fullDomainLink]) {
+                alert("Hệ thống phát hiện tên miền shop này đã tồn tại!");
+                return;
+            }
+
+            // Thuật toán bốc ngẫu nhiên 1 Huy hiệu trong kho huy hiệu khác nhau
+            const randomBadgeIndex = Math.floor(Math.random() * SYSTEM_BADGES_POOL.length);
+            const selectedBadge = SYSTEM_BADGES_POOL[randomBadgeIndex];
+
+            // Thuật toán bốc ngẫu nhiên IP Proxy ẩn danh bảo mật
+            const randomIpGroup = PROXY_IP_PREFIXES[Math.floor(Math.random() * PROXY_IP_PREFIXES.length)];
+            const generatedIpAddress = randomIpGroup + (Math.floor(Math.random() * 254) + 1);
+
+            // Tăng số lượng đếm web con không giới hạn
+            InfiniteDatabaseManager.totalShopsCounter += 1;
+            const shopCodeUID = "NJ-SHOP-" + String(InfiniteDatabaseManager.totalShopsCounter).padStart(5, '0');
+
+            // Đóng gói cấu trúc bản ghi lưu thẳng vào database
+            InfiniteDatabaseManager.loadedShopsMap[fullDomainLink] = {
+                id: shopCodeUID,
+                titleName: rawName,
+                link: fullDomainLink,
+                proxy: generatedIpAddress,
+                badgeText: selectedBadge.text,
+                badgeClass: selectedBadge.className,
+                timeCreated: new Date().toLocaleTimeString()
+            };
+
+            logToSystemMonitor(`Đã bẻ khóa giới hạn! Đẻ thành công cấu hình mạng ${shopCodeUID}`);
+            logToSystemMonitor(`Đồng bộ dữ liệu sang kho Shop Anh Đậu Hũ... HOÀN TẤT!`);
+
+            // Hiển thị dữ liệu kết quả trực quan ra màn hình
+            const resultCard = document.getElementById('resultMonitorCard');
+            const consoleDiv = document.getElementById('deploymentConsole');
+            
+            resultCard.classList.remove('hidden');
+            consoleDiv.innerHTML = 
+                `🚀 <b>ĐỂ TRANG WEB CON THÀNH CÔNG (NO-LIMIT)!</b><br>` +
+                `--------------------------------------------------<br>` +
+                `• Định Danh Hệ Thống: ${shopCodeUID}<br>` +
+                `• Tên Thương Hiệu: ${rawName}<br>` +
+                `• Danh Hiệu: <span class="badge-pill ${selectedBadge.className}" style="font-size:9px; padding:1px 4px;">${selectedBadge.text}</span><br>` +
+                `• Cổng Liên Kết: Shop Anh Đậu Hũ Non v2026<br>` +
+                `• URL Hoạt Động: <span style="color:#00ff88; font-weight:bold;">${fullDomainLink}</span><br>` +
+                `• IP Proxy Ủy Thác: ${generatedIpAddress}<br>` +
+                `• Trạng Thái Luồng: CHẠY NGẦM KHÔNG GIỚI HẠN`;
+
+            // Cập nhật chỉ số đo lường trên giao diện di động
+            document.getElementById('totalShopsNum').innerText = InfiniteDatabaseManager.totalShopsCounter;
+
+            // Xoay vòng làm mới danh sách thẻ hiển thị ngoài màn hình
+            renderInfiniteShopNetworkCards();
+
+            // Dọn sạch ô nhập để Chủ tịch tiếp tục bấm nút đẻ hàng ngàn trang tiếp theo liền tay
+            document.getElementById('inputBrandName').value = "";
+        }
+
+        /**
+         * Hàm kết xuất giao diện danh sách toàn bộ các shop con ra màn hình di động kèm huy hiệu riêng
+         */
+        function renderInfiniteShopNetworkCards() {
+            const area = document.getElementById('shopListContainerArea');
+            const keys = Object.keys(InfiniteDatabaseManager.loadedShopsMap);
+
+            if (keys.length === 0) {
+                area.innerHTML = `<div style="text-align: center; color: #333; padding: 15px; font-size: 12px; font-style: italic;">Hệ thống trống. Nhập tên phía trên để đẻ web con không giới hạn.</div>`;
+                return;
+            }
+
+            let htmlBlock = "";
+            
+            // Duyệt ngược mảng để các trang web con vừa mới đẻ xếp lên đầu cho Ninja dễ nhìn
+            for (let i = keys.length - 1; i >= 0; i--) {
+                const targetKey = keys[i];
+                const data = InfiniteDatabaseManager.loadedShopsMap[targetKey];
+                
+                htmlBlock += `
+                    <div class="shop-box-item">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <span style="font-weight: 800; color: #ffffff;">${data.id} - ${data.titleName}</span>
+                            <span class="badge-pill ${data.badgeClass}">${data.badgeText}</span>
+                        </div>
+                        <div style="color: #6c6c7c; font-size: 12px;">Link kết nối: <span style="color: #0077ff; font-weight:600;">${data.link}</span></div>
+                        <div style="color: #444455; font-size: 11px; display: flex; justify-content: space-between; margin-top: 4px;">
+                            <span>Ủy nhiệm IP: ${data.proxy}</span>
+                            <span>Tạo lúc: ${data.timeCreated}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            area.innerHTML = htmlBlock;
+        }
+
+        /**
+         * Thuật toán vòng lặp chạy ngầm kết nối luồng tiền với Shop Anh Đậu Hũ
+         */
+        function activateDauHuBackgroundSyncCore() {
+            setInterval(() => {
+                const keys = Object.keys(InfiniteDatabaseManager.loadedShopsMap);
+                if (keys.length === 0) return;
+
+                // Giả lập luồng khách truy cập mua acc tự động từ các shop con đổ tiền về quỹ liên kết Anh Đậu Hũ
+                const simulationProfit = 6000; // Mỗi lượt mua thu về 6.000 VND tiền lời ròng
+                InfiniteDatabaseManager.dauHuBalanceWallet += simulationProfit;
+                
+                // Đồng bộ hiển thị số dư quỹ tiền lên màn hình Bản Ít
+                document.getElementById('dauHuFund').innerText = InfiniteDatabaseManager.dauHuBalanceWallet.toLocaleString('vi-VN') + " VND";
+                
+                // Chọn ngẫu nhiên một shop con bất kỳ để ghi log hoạt động
+                const randomKey = keys[Math.floor(Math.random() * keys.length)];
+                const randomShop = InfiniteDatabaseManager.loadedShopsMap[randomKey];
+                
+                logToSystemMonitor(`[ĐỒNG BỘ LIÊN KẾT] Khách nạp thành công tài khoản tại Shop con [${randomShop.id}]`);
+                logToSystemMonitor(`[DÒNG TIỀN] +${simulationProfit} VND đã được nạp trực tiếp vào Quỹ liên kết Shop Anh Đậu Hũ.`);
+            }, 10000); // Tần suất quét luồng tự động đồng bộ là 10 giây một chu kỳ
+        }
+
+        // Kích hoạt nạp hệ thống ngay khi file index.html được bật trên trình duyệt điện thoại
+        window.onload = function() {
+            logToSystemMonitor("Hệ thống Tổng Bộ No-Limit đã kích hoạt.");
+            logToSystemMonitor("Đã gỡ bỏ toàn bộ tường lửa Đăng nhập và khóa giới hạn.");
+            logToSystemMonitor("Luồng kết nối cơ sở dữ liệu Shop Anh Đậu Hũ Non: SẴN SÀNG.");
+            activateDauHuBackgroundSyncCore();
+        };
+    </script>
+</body>
+</html>
